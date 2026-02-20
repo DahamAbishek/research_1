@@ -1,0 +1,296 @@
+/* =============================================================================
+   METS STUDENT PORTAL - GLOBAL STYLES
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =============================================================================
+   CSS VARIABLES
+   ============================================================================= */
+
+:root {
+    /* Primary Colors */
+    --primary-yellow: #F5B041;
+    --primary-gold: #F39C12;
+    --primary-purple: #6C63FF;
+    --primary-blue: #4A90A4;
+    --primary-pink: #E91E63;
+    --primary-magenta: #EC407A;
+
+    /* Difficulty Colors */
+    --easy-green: #4CAF50;
+    --medium-blue: #2196F3;
+    --hard-orange: #FF5722;
+    --hard-red: #E74C3C;
+
+    /* Topic Colors */
+    --science-green: #4CAF50;
+    --technology-gray: #607D8B;
+    --engineering-orange: #FF9800;
+    --math-dark: #455A64;
+
+    /* Backgrounds */
+    --bg-light: #f5f5f5;
+    --bg-white: #ffffff;
+    --bg-blue: #4A6FA5;
+    --bg-pink: #F8D7DA;
+    --bg-purple-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+    /* Text Colors */
+    --text-dark: #2C3E50;
+    --text-gray: #7F8C8D;
+    --text-light: #ffffff;
+
+    /* Shadows */
+    --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.12);
+    --shadow-heavy: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+}
+
+/* =============================================================================
+   UTILITY CLASSES
+   ============================================================================= */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 30px;
+    border: none;
+    border-radius: var(--radius-xl);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    gap: 8px;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-yellow {
+    background: var(--primary-yellow);
+    color: var(--text-dark);
+}
+
+.btn-yellow:hover:not(:disabled) {
+    background: var(--primary-gold);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn-orange {
+    background: #FF6B35;
+    color: white;
+}
+
+.btn-orange:hover:not(:disabled) {
+    background: #E85A2A;
+}
+
+.btn-purple {
+    background: var(--primary-purple);
+    color: white;
+}
+
+.btn-purple:hover:not(:disabled) {
+    background: #5A52E0;
+}
+
+.btn-pink {
+    background: var(--primary-magenta);
+    color: white;
+}
+
+.btn-pink:hover:not(:disabled) {
+    background: var(--primary-pink);
+}
+
+.btn-green {
+    background: var(--easy-green);
+    color: white;
+}
+
+.btn-blue {
+    background: var(--medium-blue);
+    color: white;
+}
+
+.btn-red {
+    background: var(--hard-orange);
+    color: white;
+}
+
+.btn-gray {
+    background: #E0E0E0;
+    color: var(--text-dark);
+}
+
+.btn-gray:hover:not(:disabled) {
+    background: #D0D0D0;
+}
+
+.btn-large {
+    padding: 16px 50px;
+    font-size: 1.1rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* Form Controls */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #E0E0E0;
+    border-radius: var(--radius-md);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    background: var(--bg-white);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-purple);
+}
+
+.form-control::placeholder {
+    color: #BDBDBD;
+}
+
+.form-control-icon {
+    position: relative;
+}
+
+.form-control-icon .icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #BDBDBD;
+    font-size: 1.2rem;
+}
+
+.form-control-icon input {
+    padding-left: 50px;
+}
+
+/* Cards */
+.card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-light);
+    padding: 25px;
+}
+
+.card-glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Loading */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    gap: 15px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #E0E0E0;
+    border-top-color: var(--primary-purple);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Alerts */
+.alert {
+    padding: 15px 20px;
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.alert-error {
+    background: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #FFCDD2;
+}
+
+.alert-success {
+    background: #E8F5E9;
+    color: #2E7D32;
+    border: 1px solid #C8E6C9;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}

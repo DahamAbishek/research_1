@@ -1,0 +1,30 @@
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 30px;
+    background: #f0f2f5;
+    min-height: 100vh;
+}
+
+.loading-container.full-page {
+    min-height: 100vh;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 1.8rem;
+    color: #2C3E50;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #7F8C8D;
+}
