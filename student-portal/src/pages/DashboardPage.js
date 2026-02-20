@@ -123,101 +123,95 @@ function DashboardPage({ user: initialUser }) {
 
     // Generate SVG path from chart data - only draw where there's actual data
     // Generate SVG path from chart data
-const generateChartPath = () => {
-    const data = chartData.progress_data;
+// 1. Generate SVG path (Starts EXACTLY where data begins)
+    const generateChartPath = () => {
+        const data = chartData.progress_data;
+        if (!data || data.length === 0) return ''; // Draw nothing if no data
 
-    if (!data || data.length === 0) {
-        return 'M 60 200 L 480 200';
-    }
+        // Find the index of the first point where the user actually has a score > 0
+        const firstValidIdx = data.findIndex(p => p.cumulative > 0);
+        if (firstValidIdx === -1) return ''; // Draw nothing if score is 0 everywhere
 
-    const dataWithValues = data.filter(p => p.cumulative > 0);
+        const maxValue = Math.max(chartData.max_value || 40, 10);
+        const chartWidth = 420;
+        const chartHeight = 160;
+        const startX = 60;
+        const bottomY = 200;
+        const totalPoints = data.length;
 
-    if (dataWithValues.length === 0) {
-        return 'M 60 200 L 480 200';
-    }
+        let path = '';
 
-    const maxValue = Math.max(chartData.max_value || 40, 10);
-    const chartWidth = 420;
-    const chartHeight = 160;
-    const startX = 60;
-    const bottomY = 200;
+        // Start the loop ONLY from the month they started playing
+        for (let i = firstValidIdx; i < totalPoints; i++) {
+            const point = data[i];
 
-    let path = '';
+            // Calculate X based on the full timeline so it aligns over the correct month
+            const x = startX + (i / Math.max(totalPoints - 1, 1)) * chartWidth;
 
-    // Spread data points evenly across the chart width
-    dataWithValues.forEach((point, i) => {
-        // Calculate X position - spread evenly across chart
-        const x = startX + (i / Math.max(dataWithValues.length - 1, 1)) * chartWidth;
+            // Calculate Y position
+            const normalizedValue = Math.min(point.cumulative / maxValue, 1);
+            const y = bottomY - (normalizedValue * chartHeight);
 
-        // Calculate Y position
-        const normalizedValue = Math.min(point.cumulative / maxValue, 1);
+            if (i === firstValidIdx) {
+                // MOVE (M) the "pen" directly to the starting month without drawing a line from 0
+                path += `M ${x} ${y}`;
+            } else {
+                // Smooth curve to the next point
+                const prevX = startX + ((i - 1) / Math.max(totalPoints - 1, 1)) * chartWidth;
+                const prevNormalized = Math.min(data[i - 1].cumulative / maxValue, 1);
+                const prevY = bottomY - (prevNormalized * chartHeight);
+
+                const cpX = (prevX + x) / 2;
+                path += ` Q ${cpX} ${prevY}, ${x} ${y}`;
+            }
+        }
+
+        return path;
+    };
+
+    // 2. Generate fill path (The purple gradient under the line)
+    const generateFillPath = () => {
+        const data = chartData.progress_data;
+        if (!data || data.length === 0) return '';
+
+        const firstValidIdx = data.findIndex(p => p.cumulative > 0);
+        if (firstValidIdx === -1) return '';
+
+        const chartWidth = 420;
+        const startX = 60;
+        const totalPoints = data.length;
+
+        // Calculate exactly where on the X-axis the color should start filling
+        const firstX = startX + (firstValidIdx / Math.max(totalPoints - 1, 1)) * chartWidth;
+        const lastX = startX + chartWidth;
+
+        const linePath = generateChartPath();
+
+        // Draw the line, drop straight down to the bottom right, go left to the starting month, and close
+        return `${linePath} L ${lastX} 200 L ${firstX} 200 Z`;
+    };
+
+    // 3. Get highlight point (The dot at the end of the line)
+    const getHighlightPoint = () => {
+        const data = chartData.progress_data;
+        if (!data || data.length === 0) return null;
+
+        const firstValidIdx = data.findIndex(p => p.cumulative > 0);
+        if (firstValidIdx === -1) return null; // Hide dot if no data
+
+        const maxValue = Math.max(chartData.max_value || 40, 10);
+        const chartWidth = 420;
+        const chartHeight = 160;
+        const startX = 60;
+        const bottomY = 200;
+
+        const lastIndex = data.length - 1;
+        const x = startX + chartWidth;
+        const normalizedValue = Math.min(data[lastIndex].cumulative / maxValue, 1);
         const y = bottomY - (normalizedValue * chartHeight);
 
-        if (i === 0) {
-            // Start from bottom, then go up to first data point
-            path += `M ${startX} ${bottomY} L ${x} ${y}`;
-        } else {
-            // Smooth curve to next point
-            const prevPoint = dataWithValues[i - 1];
-            const prevX = startX + ((i - 1) / Math.max(dataWithValues.length - 1, 1)) * chartWidth;
-            const prevNormalized = Math.min(prevPoint.cumulative / maxValue, 1);
-            const prevY = bottomY - (prevNormalized * chartHeight);
-
-            const cpX = (prevX + x) / 2;
-            path += ` Q ${cpX} ${prevY}, ${x} ${y}`;
-        }
-    });
-
-    console.log('📈 Generated path:', path);
-    return path;
-};
-
-// Generate fill path (area under the line)
-const generateFillPath = () => {
-    const data = chartData.progress_data;
-
-    if (!data || data.length === 0) {
-        return 'M 60 200 L 480 200 L 480 200 L 60 200 Z';
-    }
-
-    const dataWithValues = data.filter(p => p.cumulative > 0);
-
-    if (dataWithValues.length === 0) {
-        return 'M 60 200 L 480 200 L 480 200 L 60 200 Z';
-    }
-
-    const chartWidth = 420;
-    const startX = 60;
-
-    // Get the last point's X position
-    const lastX = startX + chartWidth;
-
-    const linePath = generateChartPath();
-    return `${linePath} L ${lastX} 200 L ${startX} 200 Z`;
-};
-
-// Get highlight point (latest data point)
-const getHighlightPoint = () => {
-    const data = chartData.progress_data;
-    if (!data || data.length === 0) return null;
-
-    const dataWithValues = data.filter(p => p.cumulative > 0);
-    if (dataWithValues.length === 0) return null;
-
-    const maxValue = Math.max(chartData.max_value || 40, 10);
-    const chartWidth = 420;
-    const chartHeight = 160;
-    const startX = 60;
-    const bottomY = 200;
-
-    const lastIndex = dataWithValues.length - 1;
-    const x = startX + (lastIndex / Math.max(dataWithValues.length - 1, 1)) * chartWidth;
-    const normalizedValue = Math.min(dataWithValues[lastIndex].cumulative / maxValue, 1);
-    const y = bottomY - (normalizedValue * chartHeight);
-
-    return { x, y, value: dataWithValues[lastIndex].cumulative };
-};
-
+        return { x, y, value: data[lastIndex].cumulative };
+    };
     // Generate Y-axis labels based on max value
     const getYAxisLabels = () => {
         const max = chartData.max_value || 40;

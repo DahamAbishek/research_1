@@ -2,78 +2,88 @@
    DASHBOARD PAGE STYLES
    ============================================================================= */
 
-/* =============================================================================
-   DASHBOARD PAGE STYLES
-   ============================================================================= */
-
 .dashboard-page {
-    box-sizing: border-box;
-
-    /* 👇 THE FIX: Push the dashboard over by the width of the sidebar */
-    margin-left: 250px; /* Change this number if your sidebar is wider or narrower */
-    width: calc(100% - 250px); /* Subtract the sidebar width from the total width */
-
-    min-height: 100vh;
-    background: #F8F9FB;
-    padding: 30px;
+    height: 100vh;
+    overflow-y: auto;
     overflow-x: hidden;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 40px;
+    box-sizing: border-box;
+    background-color: #FAFBFC;
+    margin-left: 240px;
+    font-family: 'Poppins', sans-serif;
 }
 
-/* Ensure ALL child elements behave predictably */
 .dashboard-page *,
 .dashboard-page *::before,
 .dashboard-page *::after {
     box-sizing: border-box;
 }
 
-/* Header / Purple Outlined Box */
+/* =============================================================================
+   TOP BAR (Header & Welcome)
+   ============================================================================= */
 .dashboard-header {
-    display: flex;
+    flex-shrink: 0;
+    display: flex; /* Turned back on! */
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
-    background: transparent;
-    border: 2px solid #b721ff;
-    border-radius: 16px;
-    padding: 15px 30px;
-    width: 100%; /* Ensure header stays contained */
+    margin-bottom: 10px;
+    padding-top: 10px;
+    width: 100%;
 }
-
 .welcome-section {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
-
 .welcome-icon {
     font-weight: 800;
     font-size: 1.5rem;
-    color: #b721ff;
+    color: #B721FF;
 }
-
 .welcome-text {
     font-size: 1.2rem;
-    color: #000;
-    font-weight: 600;
+    color: #111;
+    font-weight: 700;
 }
 
+/* =============================================================================
+   TITLE & FILTERS ROW
+   ============================================================================= */
+.content-header {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-top: 10px;
+}
 .user-profile {
     display: flex;
     align-items: center;
     gap: 12px;
     cursor: pointer;
+    background: #ffffff;
+    padding: 6px 16px 6px 6px; /* Pill shape padding */
+    border-radius: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); /* Soft shadow like the cards */
+    transition: transform 0.2s ease;
+}
+.user-profile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
 }
 
 .user-name {
-    font-weight: 600;
-    color: #000;
-    font-size: 1rem;
+    font-weight: 700;
+    color: #111;
+    font-size: 0.95rem;
 }
-
 .user-avatar {
-    width: 45px;
-    height: 45px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     overflow: hidden;
 }
@@ -84,18 +94,10 @@
     object-fit: cover;
 }
 
-/* Title & Time Filters Row */
-.content-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
 .page-title {
-    font-size: 2.2rem;
+    font-size: 2.2rem; /* Slightly shrunk to prevent pushing layout */
     font-weight: 800;
-    color: #000;
+    color: #111;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -103,7 +105,7 @@
 }
 
 .info-icon {
-    font-size: 1rem;
+    font-size: 0.85rem;
     background: #e2e8f0;
     color: #888;
     border-radius: 50%;
@@ -119,161 +121,167 @@
 /* Filters */
 .time-filters {
     display: flex;
-    gap: 15px;
+    gap: 10px;
 }
 
 .filter-btn {
-    padding: 10px 20px;
-    border-radius: 20px;
+    padding: 8px 18px;
+    border-radius: 30px;
     border: none;
-    background: #e5e7eb; /* Light gray */
-    color: #fff;
-    font-weight: 600;
+    background: #E5E7EB;
+    color: #A0AEC0;
+    font-weight: 700;
+    font-size: 0.9rem;
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: 0.2s ease;
 }
 
 .filter-btn.active {
-    background: #b721ff; /* Purple */
+    background: #B721FF;
     color: white;
 }
 
 /* =============================================================================
-   MAIN GRID (Side-by-side Layout)
+   MAIN CONTENT GRID
    ============================================================================= */
-
 .dashboard-main-grid {
+    flex: 1;
+    min-height: 0;
     display: grid;
     grid-template-columns: 1.3fr 1fr;
-    gap: 30px;
-    margin-bottom: 30px;
-    width: 100%;
+    gap: 25px;
+    margin-bottom: 40px; /* Explicit gap between the chart/cards and the button */
 }
-
-/* Chart Card */
+/* ------------------ CHART CARD ------------------ */
 .chart-card {
-    background: #fbfbfc;
+    background: #ffffff;
     border-radius: 24px;
-    padding: 30px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    padding: 25px 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
-    min-width: 0; /* 👈 CRITICAL FIX: Prevents the SVG from blowing out the grid */
-    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
 }
 
 .chart-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
 }
 
 .chart-header h3 {
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: 800;
     color: #000;
     margin: 0;
 }
 
 .chart-value {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     font-weight: 700;
-    color: #b721ff;
+    color: #B721FF;
 }
 
 .chart-container {
-    width: 100%;
-    height: 280px; /* Taller to fit height of stat block */
+    flex: 1;
+    min-height: 0;
     position: relative;
-    flex-grow: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
 }
 
 .progress-chart {
     width: 100%;
     height: 100%;
+    display: block;
 }
 
 .chart-labels {
+    flex-shrink: 0;
     display: flex;
-    justify-content: space-around;
-    padding: 15px 20px 0 50px;
+    justify-content: space-between;
+    padding: 10px 20px 0 60px;
 }
 
 .chart-labels span {
-    font-size: 0.85rem;
-    color: #a0aec0;
+    font-size: 0.75rem; /* Slightly shrunk */
+    color: #A0AEC0;
     font-weight: 600;
 }
 
 .chart-labels span.active-label {
-    color: #b721ff;
+    color: #B721FF;
 }
 
-/* =============================================================================
-   STATS GRID
-   ============================================================================= */
-
+/* ------------------ STATS GRID ------------------ */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr; /* Strictly 50/50 split */
     gap: 20px;
-    min-width: 0; /* 👈 CRITICAL FIX: Prevents grid from expanding past viewport */
+    height: 100%;
 }
+
 .stat-card {
     border-radius: 24px;
-    padding: 25px;
+    padding: 20px;
     position: relative;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 160px;
-    min-width: 0; /* Prevents text overflow blowouts */
+    height: 100%; /* Forces card to obey the grid row size */
+    background: #ffffff;
+    overflow: hidden;
 }
 
 .stat-icon-wrapper {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: auto;
 }
 
 .stat-icon {
-    font-size: 1.5rem;
-    background: rgba(255,255,255,0.2);
-    width: 40px;
-    height: 40px;
+    font-size: 1.2rem;
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
+    border-radius: 10px;
 }
 
 .stat-value {
-    font-size: 2rem;
+    font-size: 1.4rem; /* Smaller, fixed size so "Medium" fits perfectly */
     font-weight: 800;
-    color: #000;
-    margin-top: 15px;
-    line-height: 1.2;
+    margin-top: auto;
+    margin-bottom: 5px;
+    line-height: 1;
+    white-space: nowrap; /* CRITICAL: Stops text from wrapping to a second line */
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .stat-label {
-    font-size: 0.95rem;
-    color: #718096;
-    font-weight: 500;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #111;
+    white-space: nowrap;
 }
 
 .stat-badge {
     position: absolute;
-    bottom: 25px;
-    right: 25px;
-    font-size: 0.8rem;
-    background: rgba(0,0,0,0.05);
-    color: #fff;
-    width: 20px;
-    height: 20px;
+    bottom: 20px;
+    right: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -283,87 +291,73 @@
 .stat-trend {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     color: #48bb78;
-    font-size: 0.85rem;
-    font-weight: 700;
-}
-
-.trend-arrow {
     font-size: 0.8rem;
-    color: #48bb78;
+    font-weight: 800;
 }
 
-/* Card Variations */
-.points-card {
-    background: linear-gradient(135deg, #4A90E2 0%, #b721ff 100%);
-    color: white;
-}
-.points-card .stat-value, .points-card .stat-label {
-    color: white;
-}
+/* =============================================================================
+   SPECIFIC CARD COLORS
+   ============================================================================= */
+.points-card { background: linear-gradient(135deg, #A855F7 0%, #3B82F6 100%); }
+.points-card .stat-value, .points-card .stat-label { color: white; }
+.points-card .stat-icon { background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255,255,255,0.4); }
+.points-card .stat-badge { background: rgba(255,255,255,0.2); color: white; }
 
-.accuracy-card, .difficulty-card, .time-card {
-    background: #fbfbfc;
-}
-.accuracy-card .stat-icon { background: #f0f0f0; }
-.difficulty-card .stat-icon { background: #f0f0f0; }
-.time-card .stat-icon { background: #f0f0f0; }
+.accuracy-card { background: #A3E635; }
+.accuracy-card .stat-value, .accuracy-card .stat-label { color: #111; }
+.accuracy-card .stat-icon { background: white; border: none; }
+.accuracy-card .stat-badge { background: rgba(183, 33, 255, 0.15); color: #B721FF; }
+
+.difficulty-card { background: #FFFFFF; }
+.difficulty-card .stat-value, .difficulty-card .stat-label { color: #111; }
+.difficulty-card .stat-icon { background: #F3F4F6; }
+.difficulty-card .stat-badge { background: rgba(183, 33, 255, 0.1); color: #B721FF; }
+
+.time-card { background: #7DA2CE; }
+.time-card .stat-value, .time-card .stat-label { color: #111; }
+.time-card .stat-icon { background: transparent; }
+.time-card .stat-badge { background: rgba(183, 33, 255, 0.15); color: #B721FF; }
 
 /* =============================================================================
    START QUIZ SECTION
    ============================================================================= */
-
 .start-quiz-section {
-    text-align: center;
-    padding: 30px 0;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+    padding-bottom: 20px;
 }
 
 .start-quiz-btn {
-    background-color: #ebff6e; /* Pale Yellow matching Image 2 */
-    color: #2b2b2b;
-    padding: 16px 80px;
-    font-size: 1rem;
+    background-color: #FAFF73;
+    color: #4A00E0;
+    padding: 16px 120px;
+    font-size: 1.1rem;
     font-weight: 800;
     border: none;
-    border-radius: 30px;
+    border-radius: 40px;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(235, 255, 110, 0.4);
-    transition: transform 0.2s ease;
+    box-shadow: 0 8px 25px rgba(250, 255, 115, 0.4);
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .start-quiz-btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    background-color: #f1fc4e;
 }
 
 /* =============================================================================
    RESPONSIVE
    ============================================================================= */
-
 @media (max-width: 1100px) {
-    .dashboard-main-grid {
-        grid-template-columns: 1fr; /* Stacks chart and stats vertically on small screens */
-    }
-    .content-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
+    .dashboard-main-grid { grid-template-columns: 1fr; }
+    .chart-card { min-height: 350px; }
+    .stats-grid { min-height: 400px; }
 }
-
-@media (max-width: 600px) {
-    .stats-grid {
-        grid-template-columns: 1fr; /* Stacks all stat cards */
-    }
-    .dashboard-header {
-        flex-direction: column;
-        gap: 15px;
-    }
-    .time-filters {
-        flex-wrap: wrap;
-    }
-}
-.chart-labels span.start-label {
-    color: #48bb78;
-    font-weight: 700;
+@media (max-width: 768px) {
+    .dashboard-page { margin-left: 0; padding: 15px; }
+    .start-quiz-btn { padding: 16px 60px; }
 }

@@ -43,9 +43,7 @@ function SetupPage({ user, onSetupComplete }) {
         }
     };
 
-    const handleBack = () => {
-        if (step > 1) setStep(step - 1);
-    };
+    const handleBack = () => { if (step > 1) setStep(step - 1); };
 
     const handleDifficultySelect = (diffId) => {
         setSelectedDifficulty(diffId);
@@ -64,14 +62,9 @@ function SetupPage({ user, onSetupComplete }) {
     };
 
     const handleStartQuiz = async () => {
-        if (selectedTopics.length === 0) {
-            setError('Please select at least one topic');
-            return;
-        }
-
+        if (selectedTopics.length === 0) return setError('Please select at least one topic');
         setSaving(true);
         setError('');
-
         try {
             const response = await userAPI.setup({
                 difficulty_id: selectedDifficulty,
@@ -94,25 +87,23 @@ function SetupPage({ user, onSetupComplete }) {
         return '#ccc';
     };
 
-    if (loading) {
-        return (
-            <div className="setup-page">
-                <div className="loading-container">
-                    <div className="spinner"></div>
-                    <p>Loading...</p>
-                </div>
-            </div>
-        );
-    }
+    // Added specific tints for your topic cards based on your mockup
+    const getTopicTint = (name) => {
+        if (name.toLowerCase().includes('science')) return { bg: 'rgba(150, 150, 255, 0.3)', text: '#6A0DAD' };
+        if (name.toLowerCase().includes('math')) return { bg: 'rgba(255, 230, 150, 0.3)', text: '#8B008B' };
+        if (name.toLowerCase().includes('engineering')) return { bg: 'rgba(150, 255, 150, 0.3)', text: '#8B008B' };
+        if (name.toLowerCase().includes('tech')) return { bg: 'rgba(255, 150, 150, 0.3)', text: '#8B008B' };
+        return { bg: 'rgba(255, 255, 255, 0.25)', text: '#333' };
+    };
+
+    if (loading) return <div className="setup-page"><div className="spinner"></div></div>;
 
     return (
         <div className="setup-page">
-            {/* Dark overlay specifically for UI content if needed, but keeping it transparent to show BG */}
             <div className="setup-container">
-
                 {step > 1 && (
                     <button className="back-button" onClick={handleBack}>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                     </button>
                 )}
 
@@ -141,7 +132,7 @@ function SetupPage({ user, onSetupComplete }) {
                     </div>
                 )}
 
-                {/* Step 2: Age Selection */}
+                {/* Step 2: Age */}
                 {step === 2 && (
                     <div className="setup-content">
                         <h1 className="setup-title text-orange">Select Your Age</h1>
@@ -167,13 +158,15 @@ function SetupPage({ user, onSetupComplete }) {
                         <div className="cards-row topics-row">
                             {topics.map(topic => {
                                 const isSelected = selectedTopics.includes(topic.id);
+                                const tint = getTopicTint(topic.name);
                                 return (
                                     <div
                                         key={topic.id}
                                         className={`glass-card topic-card ${isSelected ? 'selected' : ''}`}
+                                        style={{ backgroundColor: tint.bg }}
                                         onClick={() => handleTopicToggle(topic.id)}
                                     >
-                                        <span className="topic-text">{topic.name}</span>
+                                        <span className="topic-text" style={{ color: tint.text }}>{topic.name}</span>
                                     </div>
                                 );
                             })}

@@ -95,6 +95,7 @@ getProgress: () => api.get('/user/progress/'),
     changeDifficulty: (difficultyId) => api.put('/user/difficulty/', { difficulty_id: difficultyId }),
     changeTopics: (topicIds) => api.put('/user/topics/', { topic_ids: topicIds }),
     getProgress: () => api.get('/user/progress/'),
+    changePassword: (data) => api.put('/user/change-password/', data),
 };
 
 // =============================================================================

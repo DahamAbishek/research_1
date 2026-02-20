@@ -952,3 +952,33 @@ def accept_recommendation(request):
             'name': current_difficulty.name
         }
     })
+
+
+@csrf_exempt
+@api_view(['PUT'])
+@permission_classes([AllowAny])
+def change_password(request):
+    """Change user's password."""
+    user = get_user_from_token(request)
+    if not user:
+        return Response({'error': 'Not authenticated'}, status=status.HTTP_401_UNAUTHORIZED)
+
+    current_password = request.data.get('current_password')
+    new_password = request.data.get('new_password')
+
+    if not current_password or not new_password:
+        return Response({'error': 'Both current and new password are required'}, status=status.HTTP_400_BAD_REQUEST)
+
+    # Verify current password
+    if not user.check_password(current_password):
+        return Response({'error': 'Current password is incorrect'}, status=status.HTTP_400_BAD_REQUEST)
+
+    # Validate new password
+    if len(new_password) < 6:
+        return Response({'error': 'New password must be at least 6 characters'}, status=status.HTTP_400_BAD_REQUEST)
+
+    # Set new password
+    user.set_password(new_password)
+    user.save()
+
+    return Response({'message': 'Password changed successfully'})

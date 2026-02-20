@@ -49,4 +49,5 @@ urlpatterns = [
     path('admin/settings/', views.admin_settings, name='admin_settings'),
     path('quiz/accept-recommendation/', views.accept_recommendation, name='accept_recommendation'),
     path('user/progress-history/', views.get_progress_history, name='progress_history'),
+    path('user/change-password/', views.change_password, name='change_password'),
 ]
