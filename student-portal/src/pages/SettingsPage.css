@@ -1,0 +1,253 @@
+.settings-page {
+    padding: 40px 20px;
+    min-height: calc(100vh - 70px);
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+}
+
+.settings-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.settings-header h1 {
+    color: #2C3E50;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.settings-header p {
+    color: #7F8C8D;
+    font-size: 1.1rem;
+}
+
+/* Message */
+.message {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.message.success {
+    background: #E8F8F0;
+    color: #27AE60;
+    border: 1px solid #27AE60;
+}
+
+.message.error {
+    background: #FDEEEE;
+    color: #E74C3C;
+    border: 1px solid #E74C3C;
+}
+
+/* Sections */
+.settings-section {
+    margin-bottom: 40px;
+}
+
+.settings-section h2 {
+    color: #2C3E50;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #7F8C8D;
+    margin-bottom: 20px;
+}
+
+.settings-card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Form Styles */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #2C3E50;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #4A90A4;
+}
+
+/* Difficulty Options */
+.difficulty-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.difficulty-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.difficulty-option:hover {
+    border-color: #4A90A4;
+    background: #F8FBFC;
+}
+
+.difficulty-option.selected {
+    border-color: #4A90A4;
+    background: #E8F4F8;
+}
+
+.difficulty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.difficulty-info {
+    text-align: center;
+}
+
+.difficulty-name {
+    display: block;
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 5px;
+}
+
+.difficulty-multiplier {
+    font-size: 0.85rem;
+    color: #7F8C8D;
+}
+
+/* Topics Grid */
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.topic-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.topic-option:hover {
+    border-color: #4A90A4;
+    background: #F8FBFC;
+}
+
+.topic-option.selected {
+    border-color: #4A90A4;
+    background: #E8F4F8;
+}
+
+.topic-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.topic-name {
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 5px;
+}
+
+.topic-count {
+    font-size: 0.85rem;
+    color: #7F8C8D;
+}
+
+.topic-check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    background: #4A90A4;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+/* Account Info */
+.account-info .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.account-info .info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: #7F8C8D;
+}
+
+.info-value {
+    font-weight: 500;
+    color: #2C3E50;
+}
+
+/* Loading */
+.settings-page .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    gap: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .difficulty-options {
+        grid-template-columns: 1fr;
+    }
+
+    .topics-grid {
+        grid-template-columns: 1fr;
+    }
+}

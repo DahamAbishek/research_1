@@ -1,0 +1,739 @@
+/* =============================================================================
+   QUIZ PAGE STYLES
+   ============================================================================= */
+
+.quiz-page {
+    min-height: 100vh;
+    background: #F5F5F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+/* =============================================================================
+   IDLE STATE
+   ============================================================================= */
+
+.quiz-idle {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.quiz-idle h1 {
+    font-size: 2rem;
+    color: #2C3E50;
+    margin-bottom: 20px;
+}
+
+.quiz-error {
+    background: #FFEBEE;
+    color: #C62828;
+    padding: 15px 30px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* =============================================================================
+   LOADING STATE
+   ============================================================================= */
+
+.quiz-page.loading-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quiz-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-loading .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #E0E0E0;
+    border-top-color: #9C27B0;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.quiz-loading p {
+    color: #666;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =============================================================================
+   QUIZ CONTAINER
+   ============================================================================= */
+
+.quiz-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px 40px;
+    max-width: 900px;
+    width: 100%;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* =============================================================================
+   HEADER
+   ============================================================================= */
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.quiz-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quiz-logo img {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+}
+
+.quiz-logo span {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2C3E50;
+}
+
+/* =============================================================================
+   PROGRESS INDICATOR
+   ============================================================================= */
+
+.progress-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.progress-dot {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #E0E0E0;
+    color: #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+    background: #F5B041;
+    color: white;
+}
+
+.progress-dot.current {
+    transform: scale(1.2);
+    box-shadow: 0 3px 10px rgba(245, 176, 65, 0.4);
+}
+
+.progress-line {
+    width: 30px;
+    height: 3px;
+    background: #E0E0E0;
+}
+
+/* =============================================================================
+   QUESTION CARD
+   ============================================================================= */
+
+.question-card {
+    background: #F5B041;
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 30px;
+}
+
+.question-text {
+    font-size: 1.3rem;
+    color: white;
+    line-height: 1.7;
+    text-align: center;
+    margin: 0;
+}
+
+/* =============================================================================
+   OPTIONS GRID
+   ============================================================================= */
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.option-card {
+    background: #E0E0E0;
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 3px solid transparent;
+}
+
+.option-card:hover {
+    background: #D0D0D0;
+    transform: translateY(-2px);
+}
+
+.option-card.selected {
+    background: #F5B041;
+    color: white;
+    border-color: #E09E30;
+}
+
+.option-label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.option-text {
+    font-weight: 500;
+    font-size: 1rem;
+    flex: 1;
+}
+
+/* =============================================================================
+   QUIZ ACTIONS (Bottom Buttons)
+   ============================================================================= */
+
+.quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid #E0E0E0;
+}
+
+/* =============================================================================
+   RESULT CONTAINER (Correct & Wrong Screens)
+   ============================================================================= */
+
+.result-container {
+    text-align: center;
+    position: relative;
+    border: 3px solid #4A90A4;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.result-container .quiz-header {
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.result-container .quiz-actions {
+    margin-top: auto;
+    padding: 25px 40px;
+    border-top: 1px solid #E0E0E0;
+}
+
+/* =============================================================================
+   RESULT TITLE
+   ============================================================================= */
+
+.result-title {
+    font-size: 2.2rem;
+    font-style: italic;
+    margin: 30px 0;
+}
+
+.result-title.correct {
+    color: #F5B041;
+}
+
+.result-title.wrong {
+    color: #FF6B35;
+}
+
+/* =============================================================================
+   WRONG ICON
+   ============================================================================= */
+
+.wrong-icon {
+    font-size: 3.5rem;
+    color: #333;
+    margin-top: 20px;
+}
+
+/* =============================================================================
+   SCORE CIRCLE (Correct Screen)
+   ============================================================================= */
+
+.result-display {
+    position: relative;
+    margin: 20px 0 40px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-circle {
+    width: 220px;
+    height: 220px;
+    background: #F5B041;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(245, 176, 65, 0.4);
+}
+
+.score-label {
+    font-size: 1.2rem;
+    color: white;
+    opacity: 0.9;
+}
+
+.score-value {
+    font-size: 5rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+}
+
+/* =============================================================================
+   RESULT DECORATIONS
+   ============================================================================= */
+
+.result-decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.deco {
+    position: absolute;
+    font-size: 1.5rem;
+}
+
+.deco-cloud-pink {
+    top: -20px;
+    left: 15%;
+    color: #E91E63;
+    font-size: 2.5rem;
+}
+
+.deco-cloud-blue {
+    bottom: 0;
+    right: 20%;
+    color: #2196F3;
+    font-size: 2rem;
+}
+
+.deco-circle-1 {
+    width: 15px;
+    height: 15px;
+    background: #E91E63;
+    border-radius: 50%;
+    top: 10%;
+    right: 25%;
+}
+
+.deco-circle-2 {
+    width: 25px;
+    height: 25px;
+    background: #E91E63;
+    border-radius: 50%;
+    top: 40%;
+    right: 10%;
+}
+
+.deco-diamond {
+    top: 30%;
+    left: 10%;
+    color: #F5B041;
+    font-size: 1rem;
+}
+
+.deco-zigzag {
+    bottom: 10%;
+    left: 15%;
+    color: #E91E63;
+}
+
+/* =============================================================================
+   CORRECT ANSWER DISPLAY (Wrong Screen)
+   ============================================================================= */
+
+.correct-answer-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0 40px;
+    flex: 1;
+}
+
+.correct-label {
+    background: linear-gradient(90deg, #E74C3C 0%, #C0392B 100%);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.correct-answer-card {
+    background: #F5B041;
+    border-radius: 15px;
+    padding: 30px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 200px;
+}
+
+.correct-answer-card .answer-label {
+    font-size: 1rem;
+    color: white;
+    opacity: 0.8;
+    align-self: flex-start;
+}
+
+.correct-answer-card .answer-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+}
+
+/* =============================================================================
+   SIDE DECORATIONS (Yellow Bars)
+   ============================================================================= */
+
+.side-decoration {
+    position: fixed;
+    width: 50px;
+    background: #F5B041;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.side-decoration.left {
+    left: 0;
+    height: 350px;
+    border-radius: 0 10px 10px 0;
+}
+
+.side-decoration.right {
+    right: 0;
+    height: 250px;
+    border-radius: 10px 0 0 10px;
+}
+
+.side-decoration.left::after {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: 10px;
+    width: 8px;
+    height: 100px;
+    background: #F5B041;
+    border-radius: 4px;
+}
+
+.side-decoration.right::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    right: 10px;
+    width: 8px;
+    height: 80px;
+    background: #E0E0E0;
+    border-radius: 4px;
+}
+
+/* =============================================================================
+   RECOMMENDATION BANNER
+   ============================================================================= */
+
+.recommendation-banner {
+    background: linear-gradient(90deg, #C5E1A5 0%, #AED581 100%);
+    border-radius: 12px;
+    padding: 20px 50px;
+    margin: 0 auto 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    max-width: 500px;
+}
+
+.recommendation-banner:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.recommendation-banner p {
+    color: #33691E;
+    font-weight: 500;
+    margin: 0;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.recommendation-banner p:first-child {
+    font-weight: 600;
+}
+
+.banner-arrow {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: #33691E;
+}
+
+/* =============================================================================
+   MILESTONE COMPLETE MESSAGE
+   ============================================================================= */
+
+.milestone-complete-message {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 15px;
+    text-align: center;
+    margin: 20px auto;
+    max-width: 300px;
+}
+
+.milestone-complete-message p {
+    margin: 5px 0;
+}
+
+.milestone-complete-message p:first-child {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* =============================================================================
+   RESPONSIVE
+   ============================================================================= */
+
+@media (max-width: 768px) {
+    .quiz-container {
+        padding: 20px;
+    }
+
+    .question-card {
+        padding: 25px;
+    }
+
+    .question-text {
+        font-size: 1.1rem;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-actions {
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .progress-dot {
+        width: 28px;
+        height: 28px;
+        font-size: 0.75rem;
+    }
+
+    .progress-line {
+        width: 15px;
+    }
+
+    .side-decoration {
+        width: 30px;
+    }
+
+    .side-decoration.left {
+        height: 200px;
+    }
+
+    .side-decoration.right {
+        height: 150px;
+    }
+
+    .result-title {
+        font-size: 1.5rem;
+    }
+
+    .score-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .score-value {
+        font-size: 3.5rem;
+    }
+
+    .correct-answer-card {
+        padding: 20px 40px;
+    }
+
+    .correct-answer-card .answer-text {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .side-decoration {
+        display: none;
+    }
+
+    .progress-indicator {
+        gap: 2px;
+    }
+
+    .progress-dot {
+        width: 24px;
+        height: 24px;
+        font-size: 0.7rem;
+    }
+
+    .progress-line {
+        width: 8px;
+    }
+}
+/* =============================================================================
+   TIMER STYLES
+   ============================================================================= */
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFF9E6;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: 2px solid #F5B041;
+    transition: all 0.3s ease;
+}
+
+.timer-icon {
+    font-size: 1.3rem;
+}
+
+.timer-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #F5B041;
+    min-width: 45px;
+    text-align: center;
+}
+
+/* Warning state when time is running low */
+.timer.timer-warning {
+    background: #FFEBEE;
+    border-color: #E74C3C;
+    animation: pulse 1s infinite;
+}
+
+.timer.timer-warning .timer-value {
+    color: #E74C3C;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+/* =============================================================================
+   TIMER STYLES
+   ============================================================================= */
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFF9E6;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: 2px solid #F5B041;
+    transition: all 0.3s ease;
+}
+
+.timer-icon {
+    font-size: 1.3rem;
+}
+
+.timer-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #F5B041;
+    min-width: 45px;
+    text-align: center;
+}
+
+.timer.timer-warning {
+    background: #FFEBEE;
+    border-color: #E74C3C;
+    animation: pulse 1s infinite;
+}
+
+.timer.timer-warning .timer-value {
+    color: #E74C3C;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}

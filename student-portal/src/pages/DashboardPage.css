@@ -1,0 +1,369 @@
+/* =============================================================================
+   DASHBOARD PAGE STYLES
+   ============================================================================= */
+
+/* =============================================================================
+   DASHBOARD PAGE STYLES
+   ============================================================================= */
+
+.dashboard-page {
+    box-sizing: border-box;
+
+    /* 👇 THE FIX: Push the dashboard over by the width of the sidebar */
+    margin-left: 250px; /* Change this number if your sidebar is wider or narrower */
+    width: calc(100% - 250px); /* Subtract the sidebar width from the total width */
+
+    min-height: 100vh;
+    background: #F8F9FB;
+    padding: 30px;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Ensure ALL child elements behave predictably */
+.dashboard-page *,
+.dashboard-page *::before,
+.dashboard-page *::after {
+    box-sizing: border-box;
+}
+
+/* Header / Purple Outlined Box */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: transparent;
+    border: 2px solid #b721ff;
+    border-radius: 16px;
+    padding: 15px 30px;
+    width: 100%; /* Ensure header stays contained */
+}
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.welcome-icon {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #b721ff;
+}
+
+.welcome-text {
+    font-size: 1.2rem;
+    color: #000;
+    font-weight: 600;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #000;
+    font-size: 1rem;
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Title & Time Filters Row */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.info-icon {
+    font-size: 1rem;
+    background: #e2e8f0;
+    color: #888;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Filters */
+.time-filters {
+    display: flex;
+    gap: 15px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #e5e7eb; /* Light gray */
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.filter-btn.active {
+    background: #b721ff; /* Purple */
+    color: white;
+}
+
+/* =============================================================================
+   MAIN GRID (Side-by-side Layout)
+   ============================================================================= */
+
+.dashboard-main-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+/* Chart Card */
+.chart-card {
+    background: #fbfbfc;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* 👈 CRITICAL FIX: Prevents the SVG from blowing out the grid */
+    overflow: hidden;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chart-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #000;
+    margin: 0;
+}
+
+.chart-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #b721ff;
+}
+
+.chart-container {
+    width: 100%;
+    height: 280px; /* Taller to fit height of stat block */
+    position: relative;
+    flex-grow: 1;
+}
+
+.progress-chart {
+    width: 100%;
+    height: 100%;
+}
+
+.chart-labels {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 20px 0 50px;
+}
+
+.chart-labels span {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    font-weight: 600;
+}
+
+.chart-labels span.active-label {
+    color: #b721ff;
+}
+
+/* =============================================================================
+   STATS GRID
+   ============================================================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 20px;
+    min-width: 0; /* 👈 CRITICAL FIX: Prevents grid from expanding past viewport */
+}
+.stat-card {
+    border-radius: 24px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 160px;
+    min-width: 0; /* Prevents text overflow blowouts */
+}
+
+.stat-icon-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: auto;
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    background: rgba(255,255,255,0.2);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #000;
+    margin-top: 15px;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    color: #718096;
+    font-weight: 500;
+}
+
+.stat-badge {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    font-size: 0.8rem;
+    background: rgba(0,0,0,0.05);
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-trend {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #48bb78;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.trend-arrow {
+    font-size: 0.8rem;
+    color: #48bb78;
+}
+
+/* Card Variations */
+.points-card {
+    background: linear-gradient(135deg, #4A90E2 0%, #b721ff 100%);
+    color: white;
+}
+.points-card .stat-value, .points-card .stat-label {
+    color: white;
+}
+
+.accuracy-card, .difficulty-card, .time-card {
+    background: #fbfbfc;
+}
+.accuracy-card .stat-icon { background: #f0f0f0; }
+.difficulty-card .stat-icon { background: #f0f0f0; }
+.time-card .stat-icon { background: #f0f0f0; }
+
+/* =============================================================================
+   START QUIZ SECTION
+   ============================================================================= */
+
+.start-quiz-section {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.start-quiz-btn {
+    background-color: #ebff6e; /* Pale Yellow matching Image 2 */
+    color: #2b2b2b;
+    padding: 16px 80px;
+    font-size: 1rem;
+    font-weight: 800;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(235, 255, 110, 0.4);
+    transition: transform 0.2s ease;
+}
+
+.start-quiz-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* =============================================================================
+   RESPONSIVE
+   ============================================================================= */
+
+@media (max-width: 1100px) {
+    .dashboard-main-grid {
+        grid-template-columns: 1fr; /* Stacks chart and stats vertically on small screens */
+    }
+    .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr; /* Stacks all stat cards */
+    }
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .time-filters {
+        flex-wrap: wrap;
+    }
+}
+.chart-labels span.start-label {
+    color: #48bb78;
+    font-weight: 700;
+}
