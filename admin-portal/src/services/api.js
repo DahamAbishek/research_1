@@ -48,6 +48,8 @@ export const authAPI = {
 export const adminAPI = {
     getDashboard: () => api.get('/admin/dashboard/'),
     getStudents: () => api.get('/admin/students/'),
+    // NEW: User Detail with Comparison
+    getUserDetail: (userId) => api.get(`/admin/users/${userId}/detail/`),
     getStudentDetail: (studentId) => api.get(`/admin/students/${studentId}/`),
     getQuestions: (filters = {}) => {
         const params = new URLSearchParams();

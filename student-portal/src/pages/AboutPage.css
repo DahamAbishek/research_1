@@ -1,0 +1,80 @@
+.about-page {
+    min-height: 100vh;
+    background-color: #FAFBFC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    position: relative;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Back Button styling */
+.back-btn {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    color: #2C3E50;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+.back-btn:hover {
+    transform: translateX(-5px);
+    background-color: #f8f9fa;
+}
+
+.about-container {
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.quiz-bubbles {
+    display: flex;
+    gap: 10px;
+}
+
+.bubble {
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.bubble-q { background: #F5B041; transform: rotate(-10deg); }
+.bubble-u { background: #4CAF50; transform: rotate(5deg); }
+.bubble-i { background: #00BCD4; transform: rotate(-5deg); }
+.bubble-z { background: #E74C3C; transform: rotate(10deg); }
+
+.about-content h1 {
+    font-size: 3rem;
+    color: #2C3E50;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.about-content p {
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}

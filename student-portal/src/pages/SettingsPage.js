@@ -260,7 +260,7 @@ function SettingsPage({ user, setUser }) {
                 <p>{currentDate}</p>
             </div>
 
-            {/* The Edit Mode Class triggers the blue border */}
+            {}
             <div className={`settings-card ${isEditing ? 'edit-mode' : ''}`}>
                 <div className="card-banner"></div>
 

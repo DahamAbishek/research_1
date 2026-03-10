@@ -1,0 +1,359 @@
+.user-detail-page {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.btn-back {
+    background: none;
+    border: 1px solid #ddd;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.btn-back:hover {
+    background: #f5f5f5;
+}
+
+/* User Header */
+.user-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.user-avatar-large {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.user-info h1 {
+    margin: 0 0 5px 0;
+    font-size: 1.8rem;
+}
+
+.user-email {
+    color: #666;
+    margin: 0 0 10px 0;
+}
+
+.user-badges {
+    display: flex;
+    gap: 10px;
+}
+
+.user-badges .badge,
+.user-badges .points,
+.user-badges .difficulty {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.user-badges .badge {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.user-badges .points {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.user-badges .difficulty {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+/* Comparison Section */
+.comparison-section {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.comparison-section h2 {
+    margin: 0 0 20px 0;
+    font-size: 1.3rem;
+}
+
+.comparison-cards {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.month-card {
+    flex: 1;
+    max-width: 300px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.month-card.previous {
+    background: #f5f5f5;
+}
+
+.month-card.current {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.month-card h3 {
+    margin: 0 0 20px 0;
+    font-size: 1.1rem;
+}
+
+.month-stats {
+    display: flex;
+    justify-content: space-around;
+}
+
+.month-stats .stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.month-stats .value {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.month-stats .label {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.trend-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.trend-icon {
+    font-size: 2rem;
+}
+
+.trend-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.trend-label {
+    text-transform: capitalize;
+    font-weight: 500;
+}
+
+/* Weekly Section */
+.weekly-section {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.weekly-section h2 {
+    margin: 0 0 20px 0;
+}
+
+.weekly-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 200px;
+    padding: 20px 0;
+}
+
+.week-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    max-width: 80px;
+}
+
+.week-bar .bar {
+    width: 40px;
+    background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 20px;
+    position: relative;
+}
+
+.week-bar .bar-value {
+    position: absolute;
+    top: -25px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.week-label {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.week-questions {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+/* Performance Section */
+.performance-section {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.performance-section h2 {
+    margin: 0 0 20px 0;
+}
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.performance-card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.performance-card h4 {
+    margin: 0 0 15px 0;
+    font-size: 1rem;
+}
+
+.performance-bar {
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.performance-bar .fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+.performance-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Milestone Section */
+.milestone-section {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.milestone-section h2 {
+    margin: 0 0 20px 0;
+}
+
+.milestone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.milestone-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.milestone-info {
+    display: flex;
+    gap: 10px;
+}
+
+.milestone-topic {
+    font-weight: 500;
+}
+
+.milestone-difficulty {
+    color: #888;
+}
+
+.milestone-score .score {
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.milestone-score .score.good {
+    background: #e8f5e9;
+    color: #4CAF50;
+}
+
+.milestone-score .score.low {
+    background: #ffebee;
+    color: #f44336;
+}
+
+.milestone-date {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.no-data {
+    text-align: center;
+    color: #888;
+    padding: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .comparison-cards {
+        flex-direction: column;
+    }
+
+    .month-card {
+        max-width: 100%;
+    }
+
+    .user-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}

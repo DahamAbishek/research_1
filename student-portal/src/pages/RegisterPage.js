@@ -26,37 +26,52 @@ function RegisterPage({ onLogin }) {
     };
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
+    e.preventDefault();
 
-        if (!acceptedTerms) {
-            setError('Please accept the terms and conditions');
-            return;
+    if (!acceptedTerms) {
+        setError('Please accept the terms and conditions');
+        return;
+    }
+
+    if (formData.password !== formData.confirm_password) {
+        setError('Passwords do not match');
+        return;
+    }
+
+    setLoading(true);
+    setError('');
+
+    try {
+        const response = await authAPI.register(formData);
+
+        console.log('📥 Registration response:', response.data);
+
+        // ✅ IMPORTANT: Save token to localStorage BEFORE navigating
+        if (response.data.token) {
+            localStorage.setItem('token', response.data.token);
+            console.log('✅ Token saved to localStorage');
+        } else {
+            console.error('❌ No token in response!');
         }
 
-        if (formData.password !== formData.confirm_password) {
-            setError('Passwords do not match');
-            return;
-        }
+        // Call parent callback
+        onLogin(response.data.user, true);
 
-        setLoading(true);
-        setError('');
+        // Navigate to setup
+        navigate('/setup');
 
-        try {
-            const response = await authAPI.register(formData);
-            onLogin(response.data.user, true);
-            navigate('/setup');
-        } catch (err) {
-            const errorData = err.response?.data;
-            if (errorData) {
-                const firstError = Object.values(errorData)[0];
-                setError(Array.isArray(firstError) ? firstError[0] : firstError);
-            } else {
-                setError('Registration failed. Please try again.');
-            }
-        } finally {
-            setLoading(false);
+    } catch (err) {
+        const errorData = err.response?.data;
+        if (errorData) {
+            const firstError = Object.values(errorData)[0];
+            setError(Array.isArray(firstError) ? firstError[0] : firstError);
+        } else {
+            setError('Registration failed. Please try again.');
         }
-    };
+    } finally {
+        setLoading(false);
+    }
+};
 
     return (
         <div className="auth-page">

@@ -1,0 +1,179 @@
+.study-goals {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.goals-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.goals-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.btn-add-goal {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn-add-goal:hover {
+    background: #5a6fd6;
+}
+
+/* Form */
+.goal-form {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    margin-bottom: 15px;
+}
+
+.form-row label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+}
+
+.form-row input,
+.form-row select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.btn-save-goal {
+    width: 100%;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.btn-save-goal:hover {
+    background: #43a047;
+}
+
+/* No Goals */
+.no-goals {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+}
+
+/* Goals List */
+.goals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.goal-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.goal-card.completed {
+    border-color: #4CAF50;
+    background: #f1f8e9;
+}
+
+.goal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.goal-type {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.btn-delete-goal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.btn-delete-goal:hover {
+    color: #f44336;
+}
+
+/* Progress Items */
+.progress-item {
+    margin-bottom: 12px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.accuracy-status {
+    margin-top: 5px;
+    font-size: 0.85rem;
+}
+
+.accuracy-status .met {
+    color: #4CAF50;
+}
+
+.accuracy-status .not-met {
+    color: #F44336;
+}
+
+.goal-complete-badge {
+    text-align: center;
+    margin-top: 10px;
+    padding: 8px;
+    background: #4CAF50;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+}

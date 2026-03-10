@@ -1,15 +1,15 @@
 /* =========================================================
-   LAYOUT FIX: This stops the page from hiding under the sidebar
+   LAYOUT
    ========================================================= */
 .settings-page {
-    /* Adjust this 240px to match the exact width of your sidebar! */
+
     margin-left: 240px;
     padding: 40px;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
     background-color: #FAFBFC;
     min-height: 100vh;
-    max-width: 1200px; /* Keeps the card from stretching too wide on huge screens */
+    max-width: 1200px;
 }
 
 /* Page Header */
@@ -53,7 +53,7 @@
 }
 
 .card-content {
-    padding: 0 40px 40px 40px; /* Adjusted padding to pull avatar up */
+    padding: 0 40px 40px 40px;
 }
 
 /* Profile Block */
@@ -61,7 +61,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: -45px; /* Pulls the avatar up into the banner */
+    margin-top: -45px;
     margin-bottom: 40px;
 }
 
@@ -83,7 +83,7 @@
     justify-content: center;
     border: 4px solid white;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    background-image: url('https://i.pravatar.cc/150?img=5'); /* Example placeholder if you want an image */
+    background-image: url('https://i.pravatar.cc/150?img=5');
     background-size: cover;
 }
 
@@ -177,7 +177,7 @@
     border-radius: 6px;
     font-weight: 500;
     transition: opacity 0.2s, transform 0.1s;
-    opacity: 0.4; /* Faded by default unless selected */
+    opacity: 0.4;
 }
 
 /* Tag Colors */
@@ -185,15 +185,14 @@
 .diff-medium { background-color: #3B82F6; }
 .diff-hard { background-color: #ED6C2B; }
 
-/* Use CSS child selectors for topic colors or dynamic styles like before.
-   Here is a simple static mapping for the common topics */
+
 .topic-tag:nth-child(1) { background-color: #6BE354; }
 .topic-tag:nth-child(2) { background-color: #6C5DA3; }
 .topic-tag:nth-child(3) { background-color: #ED6C2B; }
 .topic-tag:nth-child(4) { background-color: #9E853D; }
 
 .tag-btn.selected {
-    opacity: 1; /* Full color when selected */
+    opacity: 1;
 }
 
 .tag-btn:active:not(.disabled-tag) {
@@ -258,7 +257,7 @@
 /* Responsive adjustments */
 @media (max-width: 900px) {
     .settings-page {
-        margin-left: 0; /* Stack below sidebar on mobile if needed */
+        margin-left: 0;
     }
     .form-grid {
         grid-template-columns: 1fr;

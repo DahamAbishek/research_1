@@ -9,7 +9,11 @@ urlpatterns = [
     path('auth/login/', views.login, name='login'),
     path('auth/logout/', views.logout, name='logout'),
     path('auth/me/', views.get_current_user, name='current_user'),
-
+    path('admin/users/<int:user_id>/detail/', views.admin_user_detail, name='admin_user_detail'),
+    path('user/streak/', views.get_user_streak, name='user_streak'),
+    path('user/goals/', views.study_goals, name='study_goals'),
+    path('user/goals/<int:goal_id>/', views.delete_study_goal, name='delete_study_goal'),
+    path('user/setup', views.user_setup, name='user_setup'),
     # ==========================================================================
     # USER SETUP & PROFILE ENDPOINTS
     # ==========================================================================

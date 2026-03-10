@@ -1,0 +1,63 @@
+.streak-card {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.streak-card.loading {
+    justify-content: center;
+    min-height: 100px;
+}
+
+.streak-icon {
+    font-size: 3rem;
+}
+
+.streak-info {
+    flex: 1;
+}
+
+.streak-current {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.streak-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.streak-label {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.streak-best {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.streak-active {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.streak-warning {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+}

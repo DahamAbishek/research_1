@@ -1,249 +1,82 @@
-/* =============================================================================
-   DASHBOARD PAGE STYLES
-   ============================================================================= */
-
 .dashboard-page {
-    height: 100vh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
+    min-height: 100vh;
     padding: 20px 40px;
-    box-sizing: border-box;
     background-color: #FAFBFC;
     margin-left: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
     font-family: 'Poppins', sans-serif;
 }
 
-.dashboard-page *,
-.dashboard-page *::before,
-.dashboard-page *::after {
-    box-sizing: border-box;
-}
-
-/* =============================================================================
-   TOP BAR (Header & Welcome)
-   ============================================================================= */
-.dashboard-header {
-    flex-shrink: 0;
-    display: flex; /* Turned back on! */
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    padding-top: 10px;
-    width: 100%;
-}
-.welcome-section {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.welcome-icon {
-    font-weight: 800;
-    font-size: 1.5rem;
-    color: #B721FF;
-}
-.welcome-text {
-    font-size: 1.2rem;
-    color: #111;
-    font-weight: 700;
-}
-
-/* =============================================================================
-   TITLE & FILTERS ROW
-   ============================================================================= */
-.content-header {
-    flex-shrink: 0;
+/* Header & Titles */
+.dashboard-header, .content-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 25px;
-    padding-top: 10px;
-}
-.user-profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    background: #ffffff;
-    padding: 6px 16px 6px 6px; /* Pill shape padding */
-    border-radius: 40px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); /* Soft shadow like the cards */
-    transition: transform 0.2s ease;
-}
-.user-profile:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
 }
 
-.user-name {
-    font-weight: 700;
-    color: #111;
-    font-size: 0.95rem;
-}
-.user-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    overflow: hidden;
-}
-
-.user-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.page-title {
-    font-size: 2.2rem; /* Slightly shrunk to prevent pushing layout */
+.welcome-text, .page-title {
     font-weight: 800;
     color: #111;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
 }
 
-.info-icon {
-    font-size: 0.85rem;
-    background: #e2e8f0;
-    color: #888;
-    border-radius: 50%;
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-weight: bold;
-}
+.page-title { font-size: 2rem; }
 
-/* Filters */
-.time-filters {
-    display: flex;
-    gap: 10px;
-}
-
-.filter-btn {
-    padding: 8px 18px;
-    border-radius: 30px;
-    border: none;
-    background: #E5E7EB;
-    color: #A0AEC0;
-    font-weight: 700;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.filter-btn.active {
-    background: #B721FF;
-    color: white;
-}
-
-/* =============================================================================
-   MAIN CONTENT GRID
-   ============================================================================= */
+/* Main Grid Layout */
 .dashboard-main-grid {
-    flex: 1;
-    min-height: 0;
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
+    grid-template-columns: 1.6fr 1fr;
     gap: 25px;
-    margin-bottom: 40px; /* Explicit gap between the chart/cards and the button */
+    align-items: stretch;
 }
-/* ------------------ CHART CARD ------------------ */
+
+/* Chart Card Styles */
 .chart-card {
-    background: #ffffff;
+    background: white;
     border-radius: 24px;
-    padding: 25px 30px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.04);
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
 }
 
 .chart-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    flex-shrink: 0;
+    margin-bottom: 15px;
 }
 
-.chart-header h3 {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: #000;
-    margin: 0;
-}
+.chart-value { color: #B721FF; font-weight: 700; font-size: 1.3rem; }
 
-.chart-value {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #B721FF;
-}
-
-.chart-container {
-    flex: 1;
-    min-height: 0;
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-}
-
-.progress-chart {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
+.chart-container { flex: 1; width: 100%; }
 
 .chart-labels {
-    flex-shrink: 0;
     display: flex;
     justify-content: space-between;
-    padding: 10px 20px 0 60px;
+    padding: 10px 10px 0 60px; /* Aligns with startX of SVG */
 }
 
-.chart-labels span {
-    font-size: 0.75rem; /* Slightly shrunk */
-    color: #A0AEC0;
-    font-weight: 600;
-}
+.chart-labels span { font-size: 0.75rem; color: #A0AEC0; font-weight: 600; }
+.chart-labels .active-label { color: #B721FF; }
 
-.chart-labels span.active-label {
-    color: #B721FF;
-}
-
-/* ------------------ STATS GRID ------------------ */
+/* Stat Cards Grid */
 .stats-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr; /* Strictly 50/50 split */
+    grid-template-rows: 1fr 1fr;
     gap: 20px;
-    height: 100%;
 }
 
 .stat-card {
     border-radius: 24px;
     padding: 20px;
     position: relative;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 100%; /* Forces card to obey the grid row size */
-    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
     overflow: hidden;
-}
-
-.stat-icon-wrapper {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
 }
 
 .stat-icon {
@@ -257,79 +90,54 @@
 }
 
 .stat-value {
-    font-size: 1.4rem; /* Smaller, fixed size so "Medium" fits perfectly */
+    font-size: 1.4rem;
     font-weight: 800;
     margin-top: auto;
     margin-bottom: 5px;
-    line-height: 1;
-    white-space: nowrap; /* CRITICAL: Stops text from wrapping to a second line */
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
-.stat-label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #111;
-    white-space: nowrap;
-}
+.stat-label { font-size: 0.85rem; font-weight: 600; }
 
 .stat-badge {
     position: absolute;
     bottom: 20px;
     right: 20px;
     font-size: 0.75rem;
-    font-weight: 800;
     width: 22px;
     height: 22px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.stat-trend {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: #48bb78;
-    font-size: 0.8rem;
     font-weight: 800;
 }
 
-/* =============================================================================
-   SPECIFIC CARD COLORS
-   ============================================================================= */
-.points-card { background: linear-gradient(135deg, #A855F7 0%, #3B82F6 100%); }
-.points-card .stat-value, .points-card .stat-label { color: white; }
+/* Restore Card Colors */
+.points-card { background: linear-gradient(135deg, #A855F7 0%, #3B82F6 100%); color: white; }
 .points-card .stat-icon { background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255,255,255,0.4); }
-.points-card .stat-badge { background: rgba(255,255,255,0.2); color: white; }
+.points-card .stat-badge { background: rgba(255,255,255,0.2); }
 
-.accuracy-card { background: #A3E635; }
-.accuracy-card .stat-value, .accuracy-card .stat-label { color: #111; }
-.accuracy-card .stat-icon { background: white; border: none; }
+.accuracy-card { background: #A3E635; color: #111; }
+.accuracy-card .stat-icon { background: white; }
 .accuracy-card .stat-badge { background: rgba(183, 33, 255, 0.15); color: #B721FF; }
 
-.difficulty-card { background: #FFFFFF; }
-.difficulty-card .stat-value, .difficulty-card .stat-label { color: #111; }
+.difficulty-card { background: #FFFFFF; color: #111; }
 .difficulty-card .stat-icon { background: #F3F4F6; }
 .difficulty-card .stat-badge { background: rgba(183, 33, 255, 0.1); color: #B721FF; }
 
-.time-card { background: #7DA2CE; }
-.time-card .stat-value, .time-card .stat-label { color: #111; }
-.time-card .stat-icon { background: transparent; }
+.time-card { background: #7DA2CE; color: #111; }
+.time-card .stat-icon { background: rgba(255,255,255,0.3); }
 .time-card .stat-badge { background: rgba(183, 33, 255, 0.15); color: #B721FF; }
 
-/* =============================================================================
-   START QUIZ SECTION
-   ============================================================================= */
-.start-quiz-section {
-    flex-shrink: 0;
-    display: flex;
-    justify-content: center;
-    padding-top: 10px;
-    padding-bottom: 20px;
+/* Bottom Section */
+.dashboard-extras {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+    margin-top: 10px;
 }
+
+.start-quiz-section { display: flex; justify-content: center; padding: 30px 0; }
 
 .start-quiz-btn {
     background-color: #FAFF73;
@@ -341,23 +149,20 @@
     border-radius: 40px;
     cursor: pointer;
     box-shadow: 0 8px 25px rgba(250, 255, 115, 0.4);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
-.start-quiz-btn:hover {
-    transform: translateY(-3px);
-    background-color: #f1fc4e;
+.start-quiz-btn:hover { transform: translateY(-3px); }
+
+/* Filters */
+.filter-btn {
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: none;
+    background: #E5E7EB;
+    color: #A0AEC0;
+    font-weight: 700;
+    cursor: pointer;
 }
 
-/* =============================================================================
-   RESPONSIVE
-   ============================================================================= */
-@media (max-width: 1100px) {
-    .dashboard-main-grid { grid-template-columns: 1fr; }
-    .chart-card { min-height: 350px; }
-    .stats-grid { min-height: 400px; }
-}
-@media (max-width: 768px) {
-    .dashboard-page { margin-left: 0; padding: 15px; }
-    .start-quiz-btn { padding: 16px 60px; }
-}
+.filter-btn.active { background: #B721FF; color: white; }

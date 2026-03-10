@@ -10,17 +10,16 @@ const api = axios.create({
     },
 });
 
-// Add token to EVERY request
+// Add auth token to requests
 api.interceptors.request.use(
     (config) => {
         const token = localStorage.getItem('token');
-        console.log('API Request:', config.method?.toUpperCase(), config.url);
-        console.log('Token in localStorage:', token ? token.substring(0, 20) + '...' : 'NO TOKEN');
+        console.log('API Request:', config.method.toUpperCase(), config.url);
+        console.log('Token in localStorage:', token ? token.substring(0, 20) + '...' : 'None');
 
         if (token) {
-            config.headers = config.headers || {};
-            config.headers['Authorization'] = `Token ${token}`;
-            console.log('Authorization header set:', config.headers['Authorization'].substring(0, 30) + '...');
+            config.headers.Authorization = `Token ${token}`;
+            console.log('Authorization header set:', `Token ${token.substring(0, 20)}...`);
         }
         return config;
     },
@@ -29,7 +28,7 @@ api.interceptors.request.use(
     }
 );
 
-// Log responses
+// Handle responses
 api.interceptors.response.use(
     (response) => {
         console.log('API Response:', response.status, response.config.url);
@@ -41,102 +40,73 @@ api.interceptors.response.use(
     }
 );
 
-// =============================================================================
-// AUTHENTICATION API
-// =============================================================================
-
+// Auth API
 export const authAPI = {
-    register: async (userData) => {
-        const response = await api.post('/auth/register/', userData);
-        if (response.data.token) {
-            console.log('Storing token after register:', response.data.token.substring(0, 20) + '...');
-            localStorage.setItem('token', response.data.token);
-        }
-        return response;
-    },
-    login: async (credentials) => {
-        const response = await api.post('/auth/login/', credentials);
-        if (response.data.token) {
-            console.log('Storing token after login:', response.data.token.substring(0, 20) + '...');
-            localStorage.setItem('token', response.data.token);
-        }
-        return response;
-    },
-    logout: async () => {
-        try {
-            await api.post('/auth/logout/');
-        } catch (e) {
-            console.log('Logout error (ignored):', e);
-        }
-        localStorage.removeItem('token');
-    },
+    login: (credentials) => api.post('/auth/login/', credentials),
+    register: (userData) => api.post('/auth/register/', userData),
+    logout: () => api.post('/auth/logout/'),
     getCurrentUser: () => api.get('/auth/me/'),
 };
 
-// =============================================================================
-// USER API
-// =============================================================================
-
+// User API
 export const userAPI = {
-getProgress: () => api.get('/user/progress/'),
-    getProgressHistory: (days = 30) => api.get(`/user/progress-history/?days=${days}`),
-    setup: (setupData) => {
-        // Manually add token for this critical request
-        const token = localStorage.getItem('token');
-        return axios.post(`${API_BASE_URL}/user/setup/`, setupData, {
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': token ? `Token ${token}` : '',
-            }
-        });
-    },
     getProfile: () => api.get('/user/profile/'),
-    updateProfile: (profileData) => api.put('/user/profile/', profileData),
+    updateProfile: (data) => api.put('/user/profile/', data),
+    getProgress: () => api.get('/user/progress/'),
+    getProgressHistory: (days = 30) => api.get(`/user/progress-history/?days=${days}`),
     changeDifficulty: (difficultyId) => api.put('/user/difficulty/', { difficulty_id: difficultyId }),
     changeTopics: (topicIds) => api.put('/user/topics/', { topic_ids: topicIds }),
-    getProgress: () => api.get('/user/progress/'),
     changePassword: (data) => api.put('/user/change-password/', data),
+
+    setup: (data) =>api.post('/user/setup/', data),
+
+    // Streak
+    getStreak: () => api.get('/user/streak/'),
+
+    // Study Goals
+    getGoals: () => api.get('/user/goals/'),
+    createGoal: (data) => api.post('/user/goals/', data),
+    updateGoal: (data) => api.put('/user/goals/', data),
+    deleteGoal: (goalId) => api.delete(`/user/goals/${goalId}/`),
 };
 
-// =============================================================================
-// DATA API
-// =============================================================================
+// Quiz API
+export const quizAPI = {
+    startQuiz: (topicId) => {
+        const payload = topicId ? { topic_id: topicId } : {};
+        return api.post('/quiz/start/', payload);
+    },
+    getNextQuestion: () => api.get('/quiz/next/'),
+    submitAnswer: (data) => {
+        const payload = {
+            question_id: parseInt(data.question_id),
+            option_id: parseInt(data.option_id),
+            time_taken_seconds: parseInt(data.time_taken) || 0,
+        };
+        console.log('📤 Submitting answer:', payload);
+        return api.post('/quiz/submit/', payload);
+    },
+    changeDifficulty: (difficultyId) => api.post('/quiz/change-difficulty/', { difficulty_id: difficultyId }),
+    acceptRecommendation: (action) => api.post('/quiz/accept-recommendation/', { action: action }),
+};
 
+// Data API
 export const dataAPI = {
     getTopics: () => api.get('/topics/'),
     getDifficulties: () => api.get('/difficulties/'),
     getLeaderboard: () => api.get('/leaderboard/'),
 };
 
-// =============================================================================
-// QUIZ API
-// =============================================================================
-
-// =============================================================================
-// QUIZ API
-// =============================================================================
-
-export const quizAPI = {
-    startQuiz: (topicId = null) => {
-        const data = topicId ? { topic_id: topicId } : {};
-        return api.post('/quiz/start/', data);
-    },
-    submitAnswer: (data) => {
-    const payload = {
-        question_id: parseInt(data.question_id),
-        option_id: parseInt(data.option_id),
-        time_taken_seconds: parseInt(data.time_taken) || 0,
-    };
-    console.log('📤 Submitting answer:', payload);
-    return api.post('/quiz/submit/', payload);
-},
-    getNextQuestion: () => api.get('/quiz/next/'),
-    changeDifficulty: (difficultyId) => api.post('/quiz/change-difficulty/', { difficulty_id: difficultyId }),
-    acceptRecommendation: (recommendationType) => {
-        // recommendationType is 'lower' or 'higher' (or 'downgrade'/'upgrade')
-        const action = (recommendationType === 'lower' || recommendationType === 'downgrade')
-            ? 'lower'
-            : 'higher';
-        return api.post('/quiz/accept-recommendation/', { action: action });
-    },
+// Admin API
+export const adminAPI = {
+    getUsers: () => api.get('/admin/users/'),
+    getUserDetail: (userId) => api.get(`/admin/users/${userId}/detail/`),
+    getSettings: () => api.get('/admin/settings/'),
+    updateSettings: (data) => api.put('/admin/settings/', data),
+    getQuestions: () => api.get('/admin/questions/'),
+    createQuestion: (data) => api.post('/admin/questions/', data),
+    updateQuestion: (id, data) => api.put(`/admin/questions/${id}/`, data),
+    deleteQuestion: (id) => api.delete(`/admin/questions/${id}/`),
 };
+
+export default api;

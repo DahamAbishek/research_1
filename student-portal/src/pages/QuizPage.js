@@ -91,81 +91,98 @@ function QuizPage({ user }) {
     };
 
     const submitAnswer = async (optionId) => {
-        if (!optionId) return;
+    if (!optionId) return;
 
-        // Stop timer and capture time taken
-        if (timerRef.current) {
-            clearInterval(timerRef.current);
+    // Stop timer
+    if (timerRef.current) {
+        clearInterval(timerRef.current);
+    }
+
+    const timeTaken = timer;
+    setQuizState('loading');
+
+    try {
+        const payload = {
+            question_id: currentQuestion.id,
+            option_id: optionId,
+            time_taken: timeTaken,
+        };
+
+        console.log('📤 Submitting:', payload);
+
+        const response = await quizAPI.submitAnswer(payload);
+        console.log('📥 Submit Response:', response.data);
+
+        const result = response.data;
+        setEarnedPoints(result.points_earned || 0);
+
+        // Find the correct answer
+        let correctOpt = null;
+        if (result.correct_option_id) {
+            correctOpt = currentQuestion.options.find(opt => opt.id === result.correct_option_id);
+        }
+        if (!correctOpt && result.correct_option_text) {
+            correctOpt = currentQuestion.options.find(opt => opt.option_text === result.correct_option_text);
+        }
+        if (!correctOpt) {
+            correctOpt = currentQuestion.options.find(opt => opt.is_correct);
         }
 
-        const timeTaken = timer; // Time elapsed in seconds
-        console.log(`⏱️ Time taken for this question: ${timeTaken} seconds`);
+        setCorrectAnswer(correctOpt);
 
-        setQuizState('loading');
+        // Check if milestone is complete
+        if (result.milestone_complete) {
+            console.log('🎯 Milestone Complete!');
+            setMilestoneComplete(true);
+            setMilestoneScore(result.milestone_score);
 
-        try {
-            const payload = {
-                question_id: currentQuestion.id,
-                option_id: optionId,
-                time_taken: timeTaken, // Send actual time taken
-            };
+            // Handle recommendation
+            if (result.recommendation) {
+                console.log('📌 Raw Recommendation:', result.recommendation);
 
-            console.log('📤 Submitting:', payload);
-
-            const response = await quizAPI.submitAnswer(payload);
-            console.log('📥 Submit Response:', response.data);
-
-            const result = response.data;
-            setEarnedPoints(result.points_earned || 0);
-
-            let correctOpt = null;
-            if (result.correct_option_id) {
-                correctOpt = currentQuestion.options.find(opt => opt.id === result.correct_option_id);
-            }
-            if (!correctOpt && result.correct_option_text) {
-                correctOpt = currentQuestion.options.find(opt => opt.option_text === result.correct_option_text);
-            }
-            if (!correctOpt) {
-                correctOpt = currentQuestion.options.find(opt => opt.is_correct);
-            }
-
-            setCorrectAnswer(correctOpt);
-
-            if (result.milestone_complete) {
-                setMilestoneComplete(true);
-                setMilestoneScore(result.milestone_score);
-
-                if (result.recommendation) {
-                    if (typeof result.recommendation === 'string') {
-                        setRecommendation({
-                            type: result.recommendation === 'lower' ? 'downgrade' : 'upgrade',
-                            suggested_difficulty_id: result.suggested_difficulty_id || null
-                        });
-                    } else {
-                        setRecommendation(result.recommendation);
-                    }
+                // Only show recommendation banner for 'higher' or 'lower', NOT 'stay'
+                if (result.recommendation === 'lower') {
+                    setRecommendation({
+                        type: 'downgrade',
+                        suggested_difficulty_id: result.suggested_difficulty_id || null
+                    });
+                    console.log('📌 Setting recommendation: DOWNGRADE');
+                } else if (result.recommendation === 'higher') {
+                    setRecommendation({
+                        type: 'upgrade',
+                        suggested_difficulty_id: result.suggested_difficulty_id || null
+                    });
+                    console.log('📌 Setting recommendation: UPGRADE');
+                } else {
+                    // 'stay' - no recommendation banner
+                    setRecommendation(null);
+                    console.log('📌 Setting recommendation: NONE (stay)');
                 }
             } else {
-                setMilestoneComplete(false);
                 setRecommendation(null);
             }
-
-            if (result.milestone?.target_questions) {
-                setMilestoneSize(result.milestone.target_questions);
-            }
-
-            if (result.is_correct) {
-                setQuizState('correct');
-            } else {
-                setQuizState('wrong');
-            }
-        } catch (err) {
-            console.error('❌ Submit error:', err);
-            setError('Failed to submit answer');
-            setQuizState('question');
+        } else {
+            setMilestoneComplete(false);
+            setRecommendation(null);
         }
-    };
 
+        // Update milestone size if provided
+        if (result.milestone?.target_questions) {
+            setMilestoneSize(result.milestone.target_questions);
+        }
+
+        // Set quiz state based on answer
+        if (result.is_correct) {
+            setQuizState('correct');
+        } else {
+            setQuizState('wrong');
+        }
+    } catch (err) {
+        console.error('❌ Submit error:', err);
+        setError('Failed to submit answer');
+        setQuizState('question');
+    }
+};
     const handleNext = async () => {
         if (milestoneComplete) {
             navigate('/dashboard');
@@ -202,28 +219,33 @@ function QuizPage({ user }) {
     };
 
     const handleDifficultyChange = async () => {
-        if (!recommendation) return;
+    try {
+        // Send the recommendation type ('higher' or 'lower') as the action
+        const action = recommendation?.type === 'upgrade' ? 'higher' : 'lower';
 
-        const actionText = recommendation.type === 'downgrade' || recommendation.type === 'lower'
-            ? 'lower'
-            : 'increase';
+        console.log('📤 Sending difficulty change action:', action);
 
-        const confirmed = window.confirm(
-            `Are you sure you want to ${actionText} your difficulty level?\n\nThis will adjust the questions to better match your skill level.`
-        );
+        const response = await quizAPI.acceptRecommendation(action);
 
-        if (!confirmed) return;
+        console.log('📥 Difficulty change response:', response.data);
 
-        try {
-            await quizAPI.acceptRecommendation(recommendation.type);
-            alert('Difficulty level updated successfully!');
-            navigate('/dashboard');
-        } catch (err) {
-            console.error('Failed to change difficulty:', err);
-            alert('Failed to change difficulty. Please try again.');
+        if (response.data.difficulty_changed) {
+            // Update user's difficulty in state if needed
+            alert(`Difficulty changed to ${response.data.new_difficulty.name}!`);
+        } else {
+            alert(response.data.message);
         }
-    };
 
+        // Reset and go back to dashboard or start new quiz
+        setMilestoneComplete(false);
+        setRecommendation(null);
+        navigate('/dashboard');
+
+    } catch (err) {
+        console.error('Failed to change difficulty:', err);
+        alert('Failed to change difficulty. Please try again.');
+    }
+};
     // Render idle state
     if (quizState === 'idle') {
         return (

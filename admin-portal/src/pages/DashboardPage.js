@@ -55,8 +55,7 @@ function DashboardPage() {
         questions: topic.question_count || 0
     }));
 
-    // Calculate difficulty distribution from actual questions
-    // For now, show equal distribution (you can enhance this with real data later)
+
     const totalQuestions = stats?.total_questions || 0;
     const difficultyData = [
         { name: 'Easy', value: Math.round(totalQuestions * 0.33), color: '#27AE60' },

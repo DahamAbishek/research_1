@@ -1,6 +1,8 @@
 from django.db import models
 from django.contrib.auth.hashers import make_password, check_password
-
+from django.utils import timezone
+from datetime import timedelta
+from django.db.models import Sum
 
 
 class User(models.Model):
@@ -71,25 +73,23 @@ class User(models.Model):
         return f"{self.first_name} {self.last_name}"
 
     def get_badge(self):
+        """Get user's badge based on total points"""
+        points = self.total_points or 0
 
-        points = self.total_points
-
-        if points >= 5000:
-            return 'STEM Master'
-        elif points >= 3000:
+        if points >= 1000:
+            return 'Master'
+        elif points >= 500:
             return 'Expert'
-        elif points >= 1500:
-            return 'Advanced'
-        elif points >= 700:
-            return 'Achiever'
-        elif points >= 300:
-            return 'Learner'
+        elif points >= 250:
+            return 'Scholar'
         elif points >= 100:
+            return 'Learner'
+        elif points >= 50:
             return 'Starter'
+        elif points >= 1:
+            return 'Beginner'
         else:
-            return 'No Badge'
-
-
+            return 'Newbie'  # For 0 points
 
 # TABLE 2: Topic
 
@@ -641,3 +641,112 @@ class SystemSettings(models.Model):
         Usage: threshold = SystemSettings.get_downgrade_threshold()  # Returns 60
         """
         return cls.get_setting_as_int('downgrade_threshold', default=60)
+
+
+class LearningStreak(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='learning_streak')
+    current_streak = models.IntegerField(default=0)
+    longest_streak = models.IntegerField(default=0)
+    last_activity_date = models.DateField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def update_streak(self):
+        """Update streak based on today's activity"""
+        today = timezone.now().date()
+
+        if self.last_activity_date is None:
+            # First activity ever
+            self.current_streak = 1
+            self.longest_streak = 1
+        elif self.last_activity_date == today:
+            # Already recorded today, no change
+            return
+        elif self.last_activity_date == today - timedelta(days=1):
+            # Consecutive day - increase streak
+            self.current_streak += 1
+            if self.current_streak > self.longest_streak:
+                self.longest_streak = self.current_streak
+        else:
+            # Streak broken - reset to 1
+            self.current_streak = 1
+
+        self.last_activity_date = today
+        self.save()
+
+    def __str__(self):
+        return f"{self.user.username}'s streak: {self.current_streak} days"
+
+    class Meta:
+        verbose_name = "Learning Streak"
+        verbose_name_plural = "Learning Streaks"
+
+
+class StudyGoal(models.Model):
+    GOAL_TYPES = [
+        ('daily', 'Daily'),
+        ('weekly', 'Weekly'),
+    ]
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='study_goals')
+    goal_type = models.CharField(max_length=10, choices=GOAL_TYPES, default='daily')
+    target_questions = models.IntegerField(default=10)
+    target_minutes = models.IntegerField(default=30)
+    target_accuracy = models.IntegerField(default=70)  # Percentage
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def get_progress(self):
+        """Calculate progress towards goal"""
+        now = timezone.now()
+
+        if self.goal_type == 'daily':
+            start_date = now.replace(hour=0, minute=0, second=0, microsecond=0)
+        else:  # weekly
+            # Start from Monday of current week
+            days_since_monday = now.weekday()
+            start_date = now - timedelta(days=days_since_monday)
+            start_date = start_date.replace(hour=0, minute=0, second=0, microsecond=0)
+
+        attempts = QuestionAttempt.objects.filter(
+            user=self.user,
+            answered_at__gte=start_date
+        )
+
+        total_questions = attempts.count()
+        correct_answers = attempts.filter(is_correct=True).count()
+        total_time = attempts.aggregate(Sum('time_taken_seconds'))['time_taken_seconds__sum'] or 0
+        accuracy = (correct_answers / total_questions * 100) if total_questions > 0 else 0
+
+        # Calculate progress percentages
+        questions_progress = min(100,
+                                 (total_questions / self.target_questions * 100)) if self.target_questions > 0 else 0
+        minutes_progress = min(100, (total_time / 60 / self.target_minutes * 100)) if self.target_minutes > 0 else 0
+
+        # Check if goals are met
+        questions_met = total_questions >= self.target_questions
+        minutes_met = (total_time / 60) >= self.target_minutes
+        accuracy_met = accuracy >= self.target_accuracy
+
+        return {
+            'questions_completed': total_questions,
+            'questions_target': self.target_questions,
+            'questions_progress': round(questions_progress, 1),
+            'questions_met': questions_met,
+            'minutes_completed': round(total_time / 60, 1),
+            'minutes_target': self.target_minutes,
+            'minutes_progress': round(minutes_progress, 1),
+            'minutes_met': minutes_met,
+            'current_accuracy': round(accuracy, 1),
+            'target_accuracy': self.target_accuracy,
+            'accuracy_met': accuracy_met,
+            'all_goals_met': questions_met and minutes_met and accuracy_met
+        }
+
+    def __str__(self):
+        return f"{self.user.username}'s {self.goal_type} goal"
+
+    class Meta:
+        verbose_name = "Study Goal"
+        verbose_name_plural = "Study Goals"

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { authAPI } from './services/api';
+import UserDetailPage from './pages/UserDetailPage';
 
 // Components
 import Sidebar from './components/common/Sidebar';
@@ -11,6 +12,9 @@ import DashboardPage from './pages/DashboardPage';
 import StudentsPage from './pages/StudentsPage';
 import QuestionsPage from './pages/QuestionsPage';
 import SettingsPage from './pages/SettingsPage';
+
+// In Routes:
+<Route path="/users/:userId" element={<UserDetailPage />} />
 
 // Styles
 import './styles/global.css';
